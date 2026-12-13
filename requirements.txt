@@ -1,0 +1,15 @@
+# Python 3.10. Versions in comments are the ones the Table 1 runs used.
+torch>=2.4            # 2.5.1 (cu121)
+transformers>=4.47,<4.52  # OLMo-2 / phi-4 need >= 4.47 (4.49.0 used); Llama-3.1-8B runs used 4.44.2.
+                          # 4.52+ refuses to reload a checkpoint's optimizer state on torch < 2.6 (resume).
+peft>=0.13            # 0.13.2
+accelerate>=0.34      # device_map="auto" in model_local.py
+openai>=1.40          # user simulator / system agent
+numpy
+pandas
+tqdm
+GitPython             # git hash recorded in every log record
+pymongo               # bson.ObjectId conversation ids
+streamlit             # app_conv_viewer.py (conversation log viewer) only
+sqlparse              # imported by the database task (tasks/tasks.py imports all seven tasks)
+sacrebleu             # imported by the translation and data2text tasks
